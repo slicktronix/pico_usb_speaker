@@ -1,0 +1,101 @@
+= Raspberry Pi Pico USB Speaker
+:toc:
+:toc-placement!:
+
+Turn your Raspberry Pi Pico (RP2040/RP2350) into a USB plug-and-play speaker using the MAX98357A I²S amplifier.
+
+toc::[]
+
+== Overview
+
+This project enables a Raspberry Pi Pico (Pico or Pico 2) to function as a USB audio device that appears as a standard speaker on any computer. The audio is output through a MAX98357A I²S amplifier connected to a speaker.
+
+== Hardware Requirements
+
+* Raspberry Pi Pico (RP2040) or Pico 2 (RP2350)
+* MAX98357A I²S Amplifier (Adafruit HAT or equivalent)
+* Speaker (compatible with your amplifier)
+* USB cable for power and data
+
+== Wiring
+
+Connect the MAX98357A to the Raspberry Pi Pico as follows:
+
+[cols="1,1", options="header"]
+|===
+|MAX98357A Pin
+|Raspberry Pi Pico Pin
+
+|BCLK
+|GP18
+
+|LRC/WS
+|GP19
+
+|DIN
+|GP20
+
+|VIN
+|5V / VBUS
+
+|GND
+|GND
+|===
+
+== Software Setup
+
+=== Prerequisites
+
+* Arduino IDE installed on your computer
+* USB cable to connect Pico to computer
+
+=== Step 1: Install Arduino-Pico Core
+
+Install the Raspberry Pi Pico board support in Arduino IDE following the official documentation:
+
+https://arduino-pico.readthedocs.io/en/latest/install.html
+
+=== Step 2: Install TinyUSB Audio Library
+
+This project uses a forked version of the Adafruit TinyUSB Arduino library with audio support.
+
+1. Download the `Adafruit_TinyUSB_Arduino_Audio.zip` file from this repository
+2. In Arduino IDE, go to *Sketch* → *Include Library* → *Add .ZIP Library*
+3. Select the downloaded ZIP file to install
+
+[NOTE]
+====
+This is a forked version of the Adafruit TinyUSB library with audio branch support. 
+
+* Original audio branch: https://github.com/pschatzmann/Adafruit_TinyUSB_Arduino/tree/Audio
+* Reference article: https://www.pschatzmann.ch/home/2024/10/13/tinyusb-audio-on-an-rp2040-in-arduino/
+====
+
+=== Step 3: Upload the Code
+
+1. Open `usb_sound.ino` in Arduino IDE
+2. Select your board:
+   * For Pico (RP2040): *Tools* → *Board* → *Raspberry Pi Pico*
+   * For Pico 2 (RP2350): *Tools* → *Board* → *Raspberry Pi Pico 2*
+3. Select the correct COM port
+4. Click *Upload*
+
+== Usage
+
+1. After uploading the code, disconnect and reconnect the Pico to your computer
+2. The Pico should appear as a USB audio device (speaker) on your system
+3. Select the Pico as your audio output device
+4. Play audio from your computer - it will output through the connected speaker
+
+== Troubleshooting
+
+* *Device not recognized*: Try disconnecting and reconnecting the USB cable
+* *No audio output*: Verify wiring connections and ensure the speaker is properly connected
+* *Distorted audio*: Check power supply and verify all connections are secure
+
+== References
+
+* https://arduino-pico.readthedocs.io/en/latest/[Arduino-Pico Documentation]
+* https://www.pschatzmann.ch/home/2024/10/13/tinyusb-audio-on-an-rp2040-in-arduino/[TinyUSB Audio Tutorial]
+* https://github.com/pschatzmann/Adafruit_TinyUSB_Arduino/tree/Audio[Adafruit TinyUSB Arduino Audio Branch]
+
